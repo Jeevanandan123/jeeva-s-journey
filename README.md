@@ -95,3 +95,59 @@ To learn more about React Native, take a look at the following resources:
 - [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
 - [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
 - [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+
+---
+
+## Authentication (Google & Apple) Setup
+
+This project includes Google Sign-In and Sign in with Apple, with secure session storage using AsyncStorage (metadata) and EncryptedStorage (tokens).
+
+Prereqs:
+- iOS requires Xcode 16.1+ (upgrade Xcode if Pod install fails).
+- Create OAuth credentials in Google Cloud Console and add iOS URL schemes.
+- Enable "Sign in with Apple" capability in Xcode and your Apple Developer account.
+
+1) Install native dependencies
+- Already installed via npm. For iOS, after upgrading Xcode to 16.1+, run:
+
+```
+# from project root
+npx pod-install
+```
+
+2) Configure client IDs
+- Edit `src/config/credentials.js` and set:
+  - `GOOGLE_WEB_CLIENT_ID` — Web OAuth 2.0 Client ID (used on Android and for tokens)
+  - `GOOGLE_IOS_CLIENT_ID` — iOS Client ID (optional, but recommended for iOS)
+
+3) iOS: Add Google URL scheme
+- Open `ios/journey.xcworkspace` in Xcode
+- Select the app target > Info > URL Types > Add URL scheme with your REVERSED_CLIENT_ID from your GoogleService-Info.plist (or derived from your iOS client id)
+- Example placeholder: `com.googleusercontent.apps.XXXXXXXXXXXX-XXXXXXXXXXXX`
+
+4) iOS: Enable Apple Sign-In capability
+- In Xcode, select your app target > Signing & Capabilities > + Capability > "Sign In with Apple"
+
+5) Android: Google Sign-In configuration
+- No Manifest change is required for basic sign-in.
+- Ensure you use the Web Client ID in `credentials.js`.
+- If you need server auth codes, configure SHA-1/256 signing cert fingerprints in Google Cloud Console.
+
+6) Run the app
+
+```
+# Start Metro
+npm start
+
+# In a new terminal
+npm run android
+# or
+npm run ios
+```
+Apk link 
+https://drive.google.com/file/d/1R_jPOzfVjBTD207OFO2gyS0h3Gyz5JCW/view?usp=sharing
+
+7) Security notes
+- Tokens are stored securely with `react-native-encrypted-storage`.
+- Non-sensitive session metadata (provider, timestamp) is stored in AsyncStorage.
+- Never commit real client IDs or secrets to source control.

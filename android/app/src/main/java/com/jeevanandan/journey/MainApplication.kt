@@ -1,4 +1,4 @@
-package com.journey
+package com.jeevanandan.journey
 
 import android.app.Application
 import com.facebook.react.PackageList

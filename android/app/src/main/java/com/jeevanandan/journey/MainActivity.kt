@@ -1,4 +1,4 @@
-package com.journey
+package com.jeevanandan.journey
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate

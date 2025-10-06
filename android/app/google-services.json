@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "906430566297",
+    "project_id": "journey-c7eb0",
+    "storage_bucket": "journey-c7eb0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:906430566297:android:6daed6cc10d96cafca0d08",
+        "android_client_info": {
+          "package_name": "com.jeevanandan.journey"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "906430566297-d85oo6p5o3u95le4ee08oh193cl9eti1.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBbGm3_ijIcPWsEp5oK3V70kazhR54kZf8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "906430566297-d85oo6p5o3u95le4ee08oh193cl9eti1.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
